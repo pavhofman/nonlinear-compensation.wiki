@@ -14,6 +14,16 @@ octave compile_playrec.m
 `Use Advanced Linux Sound Architecture (ALSA)`
 * The compilation will run automatically, may show some warnings.
 * Binary file playrec.mex gets compiled in the current directory (playrec root).
+
+## Testing the compiled playrec
+* Download playrec-examples to some directory, copy the playrec.mex file there and run some of the example scripts
+``` bash
+git clone https://github.com/PlayrecForMatlab/playrec-examples.git
+cp PATH_TO_COMPILED/playrec.mex playrec-examples/
+cd playrec-examples
+octave test_playrec.m
+```
+## Using Playrec in Nonlinear Compensation
 * Copy the playrec.mex file to nonlinear-compensation/octave directory (the one with all octave code)
 
 
