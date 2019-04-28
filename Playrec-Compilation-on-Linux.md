@@ -1,4 +1,4 @@
-* Described for Ubuntu Xenial/Mint 18
+* Tested on Ubuntu Xenial/Mint 18, should work for any debian-based distribution. When build tools are installed (equivalent to the meta package build-essential in debian), it should work on any linux distro.
 
 ```bash
 sudo aptitude install build-essential
