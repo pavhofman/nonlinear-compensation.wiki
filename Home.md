@@ -1,1 +1,2 @@
-Welcome to the nonlinear-compensation wiki!
+Installation and use instructions for the harmonic-distortion compensation tool
+
