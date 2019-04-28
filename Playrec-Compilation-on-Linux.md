@@ -1,7 +1,7 @@
 * Tested on Ubuntu Xenial/Mint 18, should work for any debian-based distribution. When build tools are installed (equivalent to the meta package build-essential in debian), it should work on any linux distro.
 
 ```bash
-sudo aptitude install build-essential
+sudo aptitude install build-essential libasound2-dev
 git clone https://github.com/pavhofman/playrec.git
 cd playrec/lib
 wget http://www.portaudio.com/archives/pa_stable_v190600_20161030.tgz
