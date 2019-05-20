@@ -1,7 +1,50 @@
-* Described for any debian-based distro (Ubuntu, Mint)
+Installation with Octave 5.1 - Ubuntu 18.04 Bionic, Mint 19
+
+* Octave 5.1 still has no PPA deb package, must be compiled
+* However the compilation process is [simple on Ubuntu Bionic](https://www.math.univ-paris13.fr/~cuvelier/Octave/Ubuntu_18-04LTS.html) (add package texinfo to apt-get install list on the page in the link to install makeinfo)
+
+* add the newly compiled and installed octave to path
+
 ``` bash
-sudo aptitude install octave git
+echo 'PATH=$PATH:/usr/local/OCTAVE/5.1.0/bin/' >> ~/.profile
+```
+* run bash again for the added path to take effect, check with
+
+``` bash
+echo $PATH
+```
+
+* [Compile and test playrec.mex](https://github.com/pavhofman/nonlinear-compensation/wiki/Playrec-Compilation-on-Linux)
+* Start octave (either commandline version or gui (with octave --gui)
+* Install required octave packages for the compensation. First install required header libraries and tools for compilation:
+``` bash
+sudo apt-get install  libzmq5-dev libpq-dev units
+```
+* Run octave and call in the following order:
+``` octave
+pkg install -forge -verbose general
+pkg install -forge -verbose struct
+pkg install -forge -verbose control
+pkg install -forge -verbose miscellaneous
+pkg install -forge -verbose zeromq
+pkg install -forge -verbose io
+pkg install -forge -verbose statistics
+pkg install -forge -verbose optim
+```
+
+* Unfortunately the database package is not ready for Octave 5.1 yet https://sourceforge.net/p/octave/package-releases/372/ . It must be compiled from a downloaded archive:
+
+``` bash
+wget https://sourceforge.net/p/octave/package-releases/372/attachment/database-2.4.4.tar.gz
+```
+In octave:
+``` octave
+pkg install -verbose database-2.4.4.tar.gz
+```
+
+``` bash
+cd ~/work
 git clone https://github.com/pavhofman/nonlinear-compensation.git
 ```
-* [Compile playrec.mex](https://github.com/pavhofman/nonlinear-compensation/wiki/Playrec-Compilation-on-Linux)
+
 * WIP
