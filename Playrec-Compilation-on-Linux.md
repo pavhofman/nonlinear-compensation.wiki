@@ -2,6 +2,8 @@
 
 ```bash
 sudo aptitude install build-essential libasound2-dev
+mkdir -p ~/work
+cd ~/work
 git clone https://github.com/pavhofman/playrec.git
 cd playrec/lib
 wget http://www.portaudio.com/archives/pa_stable_v190600_20161030.tgz
