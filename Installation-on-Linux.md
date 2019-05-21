@@ -77,7 +77,7 @@ _EOF
 ## Installing & Configuring Wine
 * Arta requires windows emulation layer Wine
 * Default wine configuration uses pulseaudio -> change to alsa
-* Default alsa driver offers only soundcards, no PCM devices -> configure register entries - (for details see [Wine Alsa Configuration](https://wiki.winehq.org/Sound#ALSA))
+* Default alsa driver offers only soundcards, no PCM devices -> configure register entries (for details see [Wine Alsa Configuration](https://wiki.winehq.org/Sound#ALSA))
 ``` bash
 sudo apt-get install winehq-stable winetricks
 winetricks sound=alsa
