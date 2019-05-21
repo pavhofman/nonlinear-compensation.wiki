@@ -2,14 +2,13 @@ Installation For Octave 5.1 on Linux Ubuntu 18.04 Bionic/Linux Mint 19
 
 ## Compiling Octave 5.1
 * Octave 5.1 still has no PPA deb package, must be compiled
-* However the compilation process is [simple on Ubuntu Bionic](https://www.math.univ-paris13.fr/~cuvelier/Octave/Ubuntu_18-04LTS.html) (add package texinfo to apt-get install list on the page in the link to install makeinfo)
-
-* add the newly compiled and installed octave to path
+* However the compilation process is [simple on Ubuntu Bionic](https://www.math.univ-paris13.fr/~cuvelier/Octave/Ubuntu_18-04LTS.html)
+* Add the newly compiled and installed octave to path
 
 ``` bash
 echo 'PATH=$PATH:/usr/local/OCTAVE/5.1.0/bin/' >> ~/.profile
 ```
-* run bash again for the added path to take effect, check with
+* Run bash again for the added path to take effect, check with
 
 ``` bash
 echo $PATH
