@@ -91,13 +91,13 @@ cd ~
 wget http://www.artalabs.hr/download/ArtaSetup192.exe
 wine ArtaSetup192.exe
 ```
-* Select devices: In: arta_loop, Out: arta_loop
+* Run Arta from main menu and select devices: In: arta_loop, Out: arta_loop
 ## Installing & Configuring the Compensation Tool
-* Clone github repo, copy compiled playrec.mex to the main directory
+* Clone github repo, copy compiled playrec.mex to the octave directory:
 ``` bash
 cd ~/work
 git clone https://github.com/pavhofman/nonlinear-compensation.git
-cp ~/work/playrec/playrec.mex ~/work/nonlinear-compensation/
+cp ~/work/playrec/playrec.mex ~/work/nonlinear-compensation/octave/
 
 ```
 * Find Out Playrec IDs of Sound Devices:
