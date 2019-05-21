@@ -1,4 +1,4 @@
-Installation with Octave 5.1 - Ubuntu 18.04 Bionic, Mint 19
+Installation For Octave 5.1 on Linux Ubuntu 18.04 Bionic/Linux Mint 19
 
 ## Compiling Octave 5.1
 * Octave 5.1 still has no PPA deb package, must be compiled
@@ -54,6 +54,7 @@ sudo modprobe snd-aloop
 sudo bash -c "echo snd-aloop >> /etc/modules-load.d/modules.conf"
 ```
 ## Naming Loop Devices
+* Create local alsa config ~/.asoundrc
 ``` bash
 cat > ~/.asoundrc <<'_EOF'
 pcm.octave_loop {
@@ -92,10 +93,25 @@ wget http://www.artalabs.hr/download/ArtaSetup192.exe
 wine ArtaSetup192.exe
 ```
 * Select devices: In: arta_loop, Out: arta_loop
-
+## Installing & Configuring the Compensation Tool
+* Clone github repo, copy compiled playrec.mex to the main directory
 ``` bash
 cd ~/work
 git clone https://github.com/pavhofman/nonlinear-compensation.git
+cp ~/work/playrec/playrec.mex ~/work/nonlinear-compensation/
+
+```
+* Find Out Playrec IDs of Sound Devices:
+``` bash
+cd ~/work/nonlinear-compensation/octave
+octave mainListPlayrecDevs.m
+```
+* From the list remember IDs of octave_loop and your HW soundcard devices and enter them into the config files created from examples. The example config options are explained in their comments. Note: xed is graphical Mint Mate editor, use any editor you like.
+``` bash
+cp config.m.example config.m
+cp configPlay.m.example configPlay.m
+xed config.m
+xed configPlay.m
 ```
 
 * WIP
