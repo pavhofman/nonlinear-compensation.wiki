@@ -20,9 +20,10 @@ octave compile_playrec.m
 ## Testing the compiled playrec
 * Download playrec-examples to some directory, copy the playrec.mex file there and run some of the example scripts
 ``` bash
+cd ~/work
 git clone https://github.com/PlayrecForMatlab/playrec-examples.git
-cp PATH_TO_COMPILED/playrec.mex playrec-examples/
-cd playrec-examples
+cp playrec/playrec.mex playrec-examples/
+cd playrec-examples/
 octave test_playrec.m
 ```
 ## Using Playrec in Nonlinear Compensation
