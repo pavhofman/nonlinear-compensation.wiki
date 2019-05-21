@@ -1,5 +1,6 @@
 Installation with Octave 5.1 - Ubuntu 18.04 Bionic, Mint 19
 
+## Compiling Octave 5.1
 * Octave 5.1 still has no PPA deb package, must be compiled
 * However the compilation process is [simple on Ubuntu Bionic](https://www.math.univ-paris13.fr/~cuvelier/Octave/Ubuntu_18-04LTS.html) (add package texinfo to apt-get install list on the page in the link to install makeinfo)
 
@@ -13,9 +14,10 @@ echo 'PATH=$PATH:/usr/local/OCTAVE/5.1.0/bin/' >> ~/.profile
 ``` bash
 echo $PATH
 ```
-
+## Installing Required Octave Packages
 * [Compile and test playrec.mex](https://github.com/pavhofman/nonlinear-compensation/wiki/Playrec-Compilation-on-Linux)
 * Start octave (either commandline version or gui (with octave --gui)
+
 * Install required octave packages for the compensation. First install required header libraries and tools for compilation:
 ``` bash
 sudo apt-get install  libzmq5-dev libpq-dev units
@@ -41,6 +43,55 @@ In octave:
 ``` octave
 pkg install -verbose database-2.4.4.tar.gz
 ```
+
+## Configuring Alsa Loop
+* Load snd-aloop module
+``` bash
+sudo modprobe snd-aloop
+```
+* Load the module permanently
+``` bash
+sudo bash -c "echo snd-aloop >> /etc/modules-load.d/modules.conf"
+```
+## Naming Loop Devices
+``` bash
+cat > ~/.asoundrc <<'_EOF'
+pcm.octave_loop {
+  type hw
+  card "Loopback"
+  device 0
+  format S32_LE
+  channels 2
+}
+
+pcm.arta_loop {
+  type hw
+  card "Loopback"
+  device 1
+  format S32_LE
+  channels 2
+}
+_EOF
+```
+## Installing & Configuring Wine
+* Arta requires windows emulation layer Wine
+* Default wine configuration uses pulseaudio -> change to alsa
+* Default alsa driver offers only soundcards, no PCM devices -> configure register entries - (for details see [Wine Alsa Configuration](https://wiki.winehq.org/Sound#ALSA))
+``` bash
+sudo apt-get install winehq-stable winetricks
+winetricks sound=alsa
+wine reg ADD 'HKCU\Software\Wine\Drivers\winealsa.drv' /v ALSAOutputDevices /t REG_MULTI_SZ /d arta_loop
+wine reg ADD 'HKCU\Software\Wine\Drivers\winealsa.drv' /v ALSAInputDevices /t REG_MULTI_SZ /d arta_loop
+```
+
+## Installing & Configuring Arta
+Download Arta from [Arta download page](http://www.artalabs.hr/download.htm) and run the installer in wine
+``` bash
+cd ~
+wget http://www.artalabs.hr/download/ArtaSetup192.exe
+wine ArtaSetup192.exe
+```
+* Select devices: In: arta_loop, Out: arta_loop
 
 ``` bash
 cd ~/work
