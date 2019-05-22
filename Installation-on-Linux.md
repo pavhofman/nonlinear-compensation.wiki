@@ -15,13 +15,11 @@ echo $PATH
 ```
 ## Installing Required Octave Packages
 * [Compile and test playrec.mex](https://github.com/pavhofman/nonlinear-compensation/wiki/Playrec-Compilation-on-Linux)
-* Start octave (either commandline version or gui (with octave --gui)
-
 * Install required octave packages for the compensation. First install required header libraries and tools for compilation:
 ``` bash
 sudo apt-get install  libzmq5-dev libpq-dev units
 ```
-* Run octave and call in the following order:
+* Start octave (either commandline version or gui with octave --gui) and call in octave in the following order:
 ``` octave
 pkg install -forge -verbose general
 pkg install -forge -verbose struct
