@@ -86,14 +86,21 @@ wine reg ADD 'HKCU\Software\Wine\Drivers\winealsa.drv' /v ALSAOutputDevices /t R
 wine reg ADD 'HKCU\Software\Wine\Drivers\winealsa.drv' /v ALSAInputDevices /t REG_MULTI_SZ /d arta_loop
 ```
 
-## Installing & Configuring Arta
+## Installing, Configuring, and Checking Arta
 Download Arta from [Arta download page](http://www.artalabs.hr/download.htm) and run the installer in wine
 ``` bash
 cd ~
 wget http://www.artalabs.hr/download/ArtaSetup192.exe
 wine ArtaSetup192.exe
 ```
-* Run Arta from main menu and select devices: In: arta_loop, Out: arta_loop
+* Run Arta from main menu
+* Check Arta with your soundcard: select your device for playback/capture, connect analog loop, start Arta generator and check arta spectrum
+* Setup your soundcard playback/capture levels and playback/capture ports (key 'M' (un)mutes, 'space' selects inputs):
+``` bash
+alsamixer -c YOUR_CARD_ALSA_ID
+```
+* When the soundcard is correctly configured, switch Arta devices to In: arta_loop, Out: arta_loop
+
 ## Installing & Configuring the Compensation Tool
 * Clone github repo, copy compiled playrec.mex to the octave directory:
 ``` bash
