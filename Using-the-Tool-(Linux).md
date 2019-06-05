@@ -1,3 +1,4 @@
+## Startup
 * Open a terminal, start the control/UI process:
 ``` bash
 cd ~/work/nonlinear-compensation/octave/
