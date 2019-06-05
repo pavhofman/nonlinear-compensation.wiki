@@ -1,3 +1,5 @@
+## The Final Chain Overview
+Arta -> arta_loop [->] octave_loop -> mainPlay.m -> your soundcard playback -> DUT/calibration adapter -> your soundcard capture -> mainRec.m -> octave_loop [->] arta_loop -> Arta
 ## Startup
 * Open a terminal, start the control/UI process:
 ``` bash
