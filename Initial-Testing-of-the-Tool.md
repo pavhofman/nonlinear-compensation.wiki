@@ -26,7 +26,7 @@ The tool has a built-in signal generator, on both playback and capture sides. Th
 * Enter one or two frequencies for the first (left) channel. Note: Levels are absolute (not decibels), so that negative values can be used for generating symmetric signal.
 * If values for second channel are not entered, the values from first channel are used. If you want no signal in one of the channels, enter some frequency and put 0 amplitude.
 * The generator params can be changed in any time.
-* Turning the generator off: `Playback`/`Capture` -> `Stop Generating`
+* Stopping the generator: `Playback`/`Capture` -> `Stop Generating`
 
 ## Joint-Sides Calibration
 First try the joint-sides compensation. This mode is not suitable for production measurement, but good for testing the setup works correctly.
@@ -50,5 +50,5 @@ You can check sensitivity to harmonic distortions with built-in distortion gener
 * `Playback`/`Capture` -> `Distort`
 * Enter the requested distortion levels for each harmonic. Please note: unlike in the generator window, the distortion levels are entered in decibels (e.g. -120)
 * After Arta averaging you should see the distortion at required levels and frequencies
-* Turning the distortion off: `Playback`/`Capture` -> `Stop Distorting`
+* Stopping the distortion generator: `Playback`/`Capture` -> `Stop Distorting`
  
