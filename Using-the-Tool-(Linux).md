@@ -19,3 +19,36 @@ cd ~/work/nonlinear-compensation/octave/
 octave mainRec.m
 ```
 * You should see the capture status in UI window - either no signal available (soundcard outputs are not connected to inputs - no physical loopback present), or parameters of the signal captured by the soundcard
+
+## Signal Generator
+The tool has a built-in signal generator, on both playback and capture sides. The generator is used by automated transfer measurement and during split-calibration. However, you can use it at any time:
+* `Playback`/`Capture` -> `Generate`
+* Enter one or two frequencies for the first (left) channel. Note: Levels are absolute (not decibels), so that negative values can be used for generating symmetric signal.
+* If values for second channel are not entered, the values from first channel are used. If you want no signal in one of the channels, enter some frequency and put 0 amplitude.
+* The generator params can be changed in any time.
+* Turning the generator off: `Playback`/`Capture` -> `Stop Generating`
+
+## Joint-Sides Calibration
+First try the joint-sides compensation. This mode is not suitable for production measurement, but good for testing the setup works correctly.
+* Connect analog loopback
+* Make sure Arta generator is running, or generate some signal on playback
+* Run `Tasks` -> `Calibrate Joint-Sides (Single Run)`
+* The calibration will start, showing current averaging run.
+* After calibration collects enough runs for averaging, it computes the averaged profile and stores to cal files in directory `data/`
+
+## Joint-Sides Compensation
+Joint-sides compensation can be performed on playback OR capture side, using the same profile. Since it's "joint-sides", run only on one side at a time :-)
+* `Playback` -> `Compensate Joint-Sides` or `Capture` -> `Compensate Joint-Sides`
+* If the corresponding calibration files are found, the code loads them and start compensating. UI shows amplitude levels of each compensated harmonic frequency
+* The distortion lines should basically disappear in Arta spectrum (enable averaging (linear, exponential) to zoom into the noise).
+* The red arrows on the plot show calibration levels stored in the calfile, green arrows show current signal levels
+* The compensation distortions are interpolated between the calibrated levels to fit the current signal. For loopback calibration/compensation the levels are identical (unless the generating signal is changed after the calibration).
+
+## Checking with Distortion Generator
+You can check sensitivity to harmonic distortions with built-in distortion generator.
+* Start the compensation, check in Arta the signal is clean
+* `Playback`/`Capture` -> `Distort`
+* Enter the requested distortion levels for each harmonic. Please note: unlike in the generator window, the distortion levels are entered in decibels (e.g. -120)
+* After Arta averaging you should see the distortion at required levels and frequencies
+* Turning the distortion off: `Playback`/`Capture` -> `Stop Distorting`
+ 
