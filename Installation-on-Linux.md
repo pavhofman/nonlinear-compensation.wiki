@@ -1,4 +1,7 @@
 Installation For Octave 5.1 on Linux Ubuntu 18.04 Bionic/Linux Mint 19
+## The Measurement Chain
+The measurement chain will have the following structure:
+Arta -> arta_loop [->] octave_loop -> mainPlay.m -> your soundcard playback -> DUT/calibration adapter -> your soundcard capture -> mainRec.m -> octave_loop [->] arta_loop -> Arta
 
 ## Compiling Octave 5.1
 * Octave 5.1 still has no PPA deb package, must be compiled
