@@ -104,7 +104,7 @@ cp ~/work/playrec/playrec.mex ~/work/nonlinear-compensation/octave/
 cd ~/work/nonlinear-compensation/octave
 octave mainListPlayrecDevs.m
 ```
-* From the list remember IDs of octave_loop and your HW soundcard devices and enter them into the config files created from examples. The example config options are explained in their comments. Basically just configure playrec IDs for recording and playback devices for each direction. In most cases they will be the same for each direction, just swapped.
+* From the list remember IDs of octave_loop and your HW soundcard devices and enter them into the config files copied from examples. The example config options are explained in their comments. Basically just configure playrec IDs for recording and playback devices for each direction. In most cases they will be the same for each direction, just swapped.
 
 * Note: xed is graphical Mint Mate editor, use any editor you like.
 ``` bash
