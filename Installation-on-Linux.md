@@ -71,6 +71,10 @@ pcm.arta_loop {
 }
 _EOF
 ```
+## Disabling the Needed Sound Devices in Pulseaudio
+Pulseaudio (PA) is very greedy and acquires (keeps open) any soundcard (including loopback cards) it finds. It does it randomly, causing weird complications. Fortunately PA can be told to ignore any soundcard.
+* Open the PA config screen (right-click on the speaker icon -> Settings or run pavucontrol (sudo aptitude install pavucontrol) 
+* -> Hardware tab -> for your soundcard and the loopback cards set "Off" (or "Disable", always the last item of the selection).
 ## Installing & Configuring Wine
 * Arta requires windows emulation layer Wine
 * Default wine configuration uses pulseaudio -> change to alsa
