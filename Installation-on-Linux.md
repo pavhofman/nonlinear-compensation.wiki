@@ -33,18 +33,8 @@ pkg install -forge -verbose io
 pkg install -forge -verbose statistics
 pkg install -forge -verbose optim
 pkg install -forge -verbose instrument-control
+pkg install -forge -verbose database
 ```
-
-* Unfortunately the database package is not ready for Octave 5.1 yet https://sourceforge.net/p/octave/package-releases/372/ . It must be compiled from a downloaded archive:
-
-``` bash
-wget https://sourceforge.net/p/octave/package-releases/372/attachment/database-2.4.4.tar.gz
-```
-In octave:
-``` octave
-pkg install -verbose database-2.4.4.tar.gz
-```
-
 ## Configuring Alsa Loop
 * Load snd-aloop module
 ``` bash
