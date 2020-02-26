@@ -32,6 +32,7 @@ pkg install -forge -verbose zeromq
 pkg install -forge -verbose io
 pkg install -forge -verbose statistics
 pkg install -forge -verbose optim
+pkg install -forge -verbose instrument-control
 ```
 
 * Unfortunately the database package is not ready for Octave 5.1 yet https://sourceforge.net/p/octave/package-releases/372/ . It must be compiled from a downloaded archive:
