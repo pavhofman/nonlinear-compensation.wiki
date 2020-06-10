@@ -1,7 +1,7 @@
 * Tested on Ubuntu Xenial/Mint 18, Bionic/Mint 19, Ubuntu 20.04 - should work for any debian-based distribution. When build tools are installed (equivalent to the meta package build-essential in debian), it should work on any linux distro.
 
 ```bash
-sudo apt-get install build-essential libasound2-dev liboctave-dev
+sudo apt-get install git build-essential libasound2-dev liboctave-dev
 mkdir -p ~/work
 cd ~/work
 git clone https://github.com/pavhofman/playrec.git
