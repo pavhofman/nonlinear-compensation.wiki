@@ -95,7 +95,7 @@ octave mainListPlayrecDevs.m
 
 * Note: xed is graphical Mint Mate editor, use any editor you like.
 ``` bash
-cd ../conf
+cd ~/work/nonlinear-compensation/conf
 cp configRec.conf.example configRec.conf
 cp configPlay.conf.example configPlay.conf
 ```
