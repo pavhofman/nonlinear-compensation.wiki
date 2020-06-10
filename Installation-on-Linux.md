@@ -99,3 +99,8 @@ cd ../conf
 cp configRec.conf.example configRec.conf
 cp configPlay.conf.example configPlay.conf
 ```
+## Running the Tool
+``` bash
+~/work/nonlinear-compensation/bin/start.sh
+```
+
