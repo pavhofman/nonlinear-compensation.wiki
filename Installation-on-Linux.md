@@ -81,7 +81,7 @@ alsamixer -c YOUR_CARD_ALSA_ID
 * Clone github repo, copy compiled playrec.mex to the octave directory:
 ``` bash
 cd ~/work
-git clone https://github.com/pavhofman/nonlinear-compensation.git
+git clone --recurse-submodules https://github.com/pavhofman/nonlinear-compensation.git
 cp ~/work/playrec/playrec.mex ~/work/nonlinear-compensation/octave/
 
 ```
