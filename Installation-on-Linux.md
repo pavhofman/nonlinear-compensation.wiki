@@ -1,41 +1,16 @@
-Installation For Octave 5.1 on Linux Ubuntu 18.04 Bionic/Linux Mint 19
+Installation For Octave 5.2 on Linux Ubuntu 20.04
 ## The Measurement Chain
 The measurement chain will have the following structure:
-Arta -> arta_loop [->] octave_loop -> mainPlay.m -> your soundcard playback -> DUT/calibration adapter -> your soundcard capture -> mainRec.m -> octave_loop [->] arta_loop -> Arta
+REW/Arta -> rew_loop [->] octave_loop -> mainPlay.m -> your soundcard playback -> DUT/calibration adapter -> your soundcard capture -> mainRec.m -> octave_loop [->] rew_loop -> REW/Arta
 
-## Compiling Octave 5.1
-* Octave 5.1 still has no PPA deb package, must be compiled
-* However the compilation process is [simple on Ubuntu Bionic](https://www.math.univ-paris13.fr/~cuvelier/Octave/Ubuntu_18-04LTS.html)
-* Add the newly compiled and installed octave to path
-
-``` bash
-echo 'PATH=$PATH:/usr/local/OCTAVE/5.1.0/bin/' >> ~/.profile
-```
-* Run bash again for the added path to take effect, check with
-
-``` bash
-echo $PATH
-```
 ## Installing Required Octave Packages
-* [Compile and test playrec.mex](https://github.com/pavhofman/nonlinear-compensation/wiki/Playrec-Compilation-on-Linux)
-* Install required octave packages for the compensation. First install required header libraries and tools for compilation:
+* Install required octave packages for the compensation. 
 ``` bash
-sudo apt-get install  libzmq5-dev libpq-dev units
+sudo apt-get install  octave octave-general octave-struct octave-control octave-miscellaneous octave-zeromq octave-io octave-statistics octave-optim octave-instrument-control octave-database
 ```
-* Start octave (either commandline version or gui with octave --gui) and call in octave in the following order:
-``` octave
-pkg install -forge -verbose general
-pkg install -forge -verbose struct
-pkg install -forge -verbose control
-pkg install -forge -verbose miscellaneous
-pkg install -forge -verbose zeromq
-pkg install -forge -verbose io
-pkg install -forge -verbose statistics
-pkg install -forge -verbose optim
-pkg install -forge -verbose instrument-control
-pkg install -forge -verbose database
-```
-## Configuring Alsa Loop
+
+* [Compile and test playrec.mex](https://github.com/pavhofman/nonlinear-compensation/wiki/Playrec-Compilation-on-Linux)
+## Configuring REW Loopback
 * Load snd-aloop module
 ``` bash
 sudo modprobe snd-aloop
@@ -56,7 +31,7 @@ pcm.octave_loop {
   channels 2
 }
 
-pcm.arta_loop {
+pcm.rew_loop {
   type hw
   card "Loopback"
   device 1
@@ -69,18 +44,25 @@ _EOF
 Pulseaudio (PA) is very greedy and acquires (keeps open) any soundcard (including loopback cards) it finds. It does it randomly, causing weird complications. Fortunately PA can be told to ignore any soundcard.
 * Open the PA config screen (right-click on the speaker icon -> Settings or run pavucontrol (sudo aptitude install pavucontrol) 
 * -> Hardware tab -> for your soundcard and the loopback cards set "Off" (or "Disable", always the last item of the selection).
-## Installing & Configuring Wine
+## Installing & Configuring REW
+* Installing JDK8
+``` bash
+sudo apt-get install openjdk-8-jre
+```
+* Download REW (preferrably the BETA version), install, run
+
+## Optional - Installing & Configuring Wine & Arta
 * Arta requires windows emulation layer Wine
 * Default wine configuration uses pulseaudio -> change to alsa
 * Default alsa driver offers only soundcards, no PCM devices -> configure register entries (for details see [Wine Alsa Configuration](https://wiki.winehq.org/Sound#ALSA))
 ``` bash
 sudo apt-get install winehq-stable winetricks
 winetricks sound=alsa
-wine reg ADD 'HKCU\Software\Wine\Drivers\winealsa.drv' /v ALSAOutputDevices /t REG_MULTI_SZ /d arta_loop
-wine reg ADD 'HKCU\Software\Wine\Drivers\winealsa.drv' /v ALSAInputDevices /t REG_MULTI_SZ /d arta_loop
+wine reg ADD 'HKCU\Software\Wine\Drivers\winealsa.drv' /v ALSAOutputDevices /t REG_MULTI_SZ /d rew_loop
+wine reg ADD 'HKCU\Software\Wine\Drivers\winealsa.drv' /v ALSAInputDevices /t REG_MULTI_SZ /d rew_loop
 ```
 
-## Installing, Configuring, and Checking Arta
+### Installing, Configuring, and Checking Arta
 Download Arta from [Arta download page](http://www.artalabs.hr/download.htm) and run the installer in wine
 ``` bash
 cd ~
@@ -109,12 +91,11 @@ cp ~/work/playrec/playrec.mex ~/work/nonlinear-compensation/octave/
 cd ~/work/nonlinear-compensation/octave
 octave mainListPlayrecDevs.m
 ```
-* From the list remember IDs of octave_loop and your HW soundcard devices and enter them into the config files copied from examples. The example config options are explained in their comments. Basically just configure playrec IDs for recording and playback devices for each direction. In most cases they will be the same for each direction, just swapped.
+* From the list take name of your HW soundcard and enter it into the config files copied from examples. The example config options are explained in their comments. In most cases the soundcard name will be the same for each direction, just swapped.
 
 * Note: xed is graphical Mint Mate editor, use any editor you like.
 ``` bash
-cp configRec.m.example configRec.m
-cp configPlay.m.example configPlay.m
-xed configRec.m
-xed configPlay.m
+cd ../conf
+cp configRec.conf.example configRec.conf
+cp configPlay.conf.example configPlay.conf
 ```
