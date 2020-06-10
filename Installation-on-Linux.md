@@ -49,7 +49,7 @@ Pulseaudio (PA) is very greedy and acquires (keeps open) any soundcard (includin
 ``` bash
 sudo apt-get install openjdk-8-jre
 ```
-* Download REW (preferrably the BETA version), install, run
+* Download REW (preferrably the BETA version), install (check OpenGL support), run
 
 ## Optional - Installing & Configuring Wine & Arta
 * Arta requires windows emulation layer Wine
