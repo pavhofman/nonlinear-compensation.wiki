@@ -1,6 +1,6 @@
 ## Starting from GUI
 * Starting the whole tool with `bin/start.sh` script
-* All processes are controllable from UI of the control octave script.
+* All processes are manageable from UI of the control octave script.
 * The menu allows editing Playback and Capture config files.
 * Playback, Capture, and UI (Ctrl) processes can be restarted via UI menu, as well as corresponding logs can be viewed.
 * Shutting down the whole tool: `Control` -> `Quit All CleanSine Processes` will quit the loop in the startup script and cleanly shutdown the tool.
