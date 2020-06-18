@@ -1,4 +1,37 @@
-## Startup
+## Starting from GUI
+* Starting the whole tool with `bin/start.sh` script
+* Controlling the processes from the control UI
+* The menu allows editing Playback and Capture config files.
+* Playback, Capture, and UI (Ctrl) processes can be restarted via UI menu, as well as corresponding logs can be viewed.
+* Shutting down the whole tool: `Control` -> `Quit All CleanSine Processes` will quit the loop in the startup script and cleanly shutdown the tool.
+## Configuration
+### Example Config Files
+``` bash
+cd ~/work/nonlinear-compensation/conf
+cp configPlay.example.conf configPlay.conf
+cp configRec.example.conf configRec.conf
+```
+## Audio Device Selection
+* `Playback`/`Capture` -> `List Available Devices` lists names and IDs of available devices for each side. Only closed/not yet used devices are listed.
+* Copy leading part the device name up to hw:XX alsa ID (which can change at every boot) to the corresponding config file via `Playback`/`Capture` -> `Edit Config File`. The device selection works with substring, please make sure the leading part of the name is unique among all device names listed. Example:
+  ```
+  ...
+  ID  9: Name: Infrasonic Quartet: ICE1724 (hw:3,0); API: ALSA; 2 channels
+  ID 10: Name: Infrasonic Quartet: ICE1724 IEC958 (hw:3,1); API: ALSA; 2 channels
+  ...
+  ```
+  Correct playRecConfig.recDevice or playDevice string for the analog output/input would be `Infrasonic Quartet: ICE1724 (`.
+* If the tool is started with `start.sh`, the corresponding-side process will start automatically after proper device is configured in the config file (the script runs a while loop checking all the three processes are running)
+
+### Default setup
+* Left channel DAC OUT
+* Left channel ADC IN for analysis/compensation, right channel ADC IN for reference measurements
+
+Changing the channels requires modifying constants PLAY_CH_ID and ANALYSED_CH_ID defined in consts.m.
+
+
+## Starting Manually
+Alternative option is starting each process independently:
 * Open a terminal, start the control/UI process:
 ``` bash
 cd ~/work/nonlinear-compensation/octave/
@@ -20,11 +53,9 @@ octave mainRec.m
 ```
 * You should see the capture status in UI window - either no signal available (soundcard outputs are not connected to inputs - no physical loopback present), or parameters of the signal captured by the soundcard
 
-## Startup from GUI
-* Alternative option is starting the whole tool with bin/start.sh script and controlling the processes from the control UI.
-* The menu allows editing Playback and Capture config files.
-* Playback, Capture, and UI (Ctrl) processes can be restarted via UI menu, as well as corresponding logs can be viewed.
-* Shutting down the whole tool: Control -> Quit All CleanSine Processes will quit the loop in the startup script and cleanly shutdown the tool.
+## Updating to the Latest Version
+* Info about current version: `About` -> `View GIT Version`
+* Updating: `About` -> `Update to the Latest GIT Version`
 
 ## Signal Generator
 The tool has a built-in signal generator, on both playback and capture sides. The generator is used by automated transfer measurement and during split-calibration. However, you can use it at any time:
@@ -57,4 +88,14 @@ You can check sensitivity to harmonic distortions with built-in distortion gener
 * Enter the requested distortion levels for each harmonic. Please note: unlike in the generator window, the distortion levels are entered in decibels (e.g. -120)
 * After REW averaging you should see the distortion at required levels and frequencies
 * Stopping the distortion generator: `Playback`/`Capture` -> `Stop Distorting`
- 
+
+## Split-Sides Calibration/Compensation
+### Measuring Transfers of Calibration Paths
+* `Joint Sides` -> `Re-Measure LPF/VD Transfer`
+
+### Calibrating/Calculating Playback-Side Distortions
+* `Playback` -> `Split-Calibrate/Compensate Playback` or pushbutton `Split-Calib Playback`
+* The calculation requires transfer profiles for every harmonic frequency. If transfers are not measured (or too old data), the task re-measures the transfers first.
+
+### Calibrating/Compensating the Remaining Capture-Side Distortions
+* `Capture` -> `Calibrate/Compensate Capture at Current Level`/`Calibrate/Compensate Capture at Range around Current Level` or pushbutton `Exact-Calib Capture`. The tasks will calibrate/compensate joint-sides if the playback side is not currently compensating.
