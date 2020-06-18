@@ -20,7 +20,8 @@ cp configRec.example.conf configRec.conf
   ID 10: Name: Infrasonic Quartet: ICE1724 IEC958 (hw:3,1); API: ALSA; 2 channels
   ...
   ```
-  Correct playRecConfig.recDevice or playDevice string for the analog output/input would be `Infrasonic Quartet: ICE1724 (`.
+  Correct playRecConfig.recDevice or playDevice string for the analog output/input would be 'Infrasonic Quartet: ICE1724 ('.
+* Only the "physical" device name is configured, the other device is left at 'octave_loop' (configured already in `.asoundrc`).
 * If the tool is started with `start.sh`, the corresponding-side process will start automatically after proper device is configured in the config file (the script runs a while loop checking all the three processes are running)
 
 ### Default setup
